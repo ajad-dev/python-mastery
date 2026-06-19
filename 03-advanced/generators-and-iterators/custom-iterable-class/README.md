@@ -1,0 +1,1 @@
+# custom-iterable-class
