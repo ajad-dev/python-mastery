@@ -1,5 +1,5 @@
-def simple_interest(principal: float, rate: float, years: int) -> dict[str, float]:
-    total_interest = principal * rate * years
+def simple_interest(principal: float, annual_rate: int, years_of_investment: int) -> dict[str, float]:
+    total_interest = principal * (annual_rate / 100) * years_of_investment
     final_amount = principal + total_interest
 
     return {"principal" : principal,
