@@ -13,10 +13,7 @@ def compound_interest(principal : float, annual_rate : float, years_of_investmen
     total_slots = frequency_per_year * years_of_investment
     total_amount = principal
 
-    while 0 < total_slots:
-
-        total_amount = total_amount + (total_amount * fractions_percentage)
-        total_slots -= 1
+    final_amount = principal * ((1 + fractions_percentage) ** total_slots)
 
     return {"principal" : principal,
             "pure interest" : total_amount - principal,
