@@ -4,7 +4,7 @@ def total_calculator(marks : list[int]) -> int:
 def average_calculator(marks : list[int]) -> float:
     return sum(marks) / len(marks)
 
-def average_classifier(average : float):
+def average_classifier(average : float) -> str:
 
     if average >= 75:
         return "A"
