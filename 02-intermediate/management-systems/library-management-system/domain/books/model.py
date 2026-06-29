@@ -5,4 +5,4 @@ class Book:
     id : str
     title : str
     author : str
-    year : str
+    year : int
