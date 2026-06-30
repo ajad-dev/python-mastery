@@ -19,6 +19,10 @@ class LoanRepository(ABC):
         pass
 
     @abstractmethod
+    def read_active_by_member_id(self, member_id : str) -> list[Loan]:
+        pass  
+
+    @abstractmethod
     def read_by_member_id(self, member_id : str) -> list[Loan]:
         pass
 
@@ -58,6 +62,15 @@ class InMemoryLoanRepository(LoanRepository):
         for loan in self.loan_repository.values():
             if loan.book_id == book_id and loan.returned_at is None:
                 active_loans.append(loan)
+
+        return active_loans
+    
+        def read_active_by_member_id(self, member_id: str) -> list[Loan]:
+            active_loans = []
+
+            for loan in self.loan_repository.values():
+                if loan.member_id == member_id and loan.returned_at is None:
+                    active_loans.append(loan)
 
         return active_loans
     
