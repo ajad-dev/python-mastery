@@ -41,6 +41,9 @@ class MemberAlreadyExistsError(MemberError):
 class InvalidMemberDataError(MemberError):
     pass
 
+class InvalidMemberFineError(MemberError):
+    pass
+
 
 # Loan exceptions
 class LoanError(LibraryError):
