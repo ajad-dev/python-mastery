@@ -63,7 +63,7 @@ class BookService:
                     book_id: str,
                     book_title: str,
                     book_author: str,
-                    book_year: int) -> Book:
+                    book_year: int  | None) -> Book:
 
         book = self.book_repository.read_by_id(book_id)
 
