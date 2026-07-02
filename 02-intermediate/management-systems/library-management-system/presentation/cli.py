@@ -202,3 +202,193 @@ class LibraryManagementSystem:
 
             print(f"Book with ID '{book_id}' removed successfully.")
             break
+
+
+    # member related
+
+    def add_member_menu(self) -> None:
+        
+        while True:
+
+            member_id = input("Enter Member ID: ").strip()
+            member_name = input("Enter Member Name: ").strip()
+            member_email = input("Enter Member Email: ").strip()
+
+            try:
+                if "@" not in member_email or "." not in member_email:
+                    raise InvalidMemberEmailError("Invalid email format. Please enter a valid email address.")
+            except InvalidMemberEmailError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                if not (len(member_id) > 0 and len(member_name) > 0):
+                    raise InvalidMemberDataError("Member ID and Name cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                member = self.member_service.create_member(member_id, member_name, member_email)
+            except MemberAlreadyExistsError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"Member '{member.name}' added successfully.")
+            break
+
+
+
+    def get_member_by_id_inputs(self) -> None:
+        
+        while True:
+
+            member_id = input("Enter Member ID: ").strip()
+
+            try:
+                if len(member_id) == 0:
+                    raise InvalidMemberDataError("Member ID cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                member = self.member_service.get_member_by_id(member_id)
+            except MemberNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"member id : {member.id} | member name : {member.name} | member email : {member.email} | member unpaid fines : {member.unpaid_fines}")
+            break
+
+
+
+    def get_member_by_name_inputs(self) -> None:
+        
+        while True:
+
+            member_name = input("Enter Member Name: ").strip()
+
+            try:
+                if len(member_name) == 0:
+                    raise InvalidMemberDataError("Member Name cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                members = self.member_service.get_members_by_name(member_name)
+            except MemberNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            for member in members:
+                print(f"member id : {member.id} | member name : {member.name} | member email : {member.email} | member unpaid fines : {member.unpaid_fines}")
+            break
+
+
+
+    def get_member_by_email_inputs(self) -> None:
+        
+        while True:
+
+            member_email = input("Enter Member Email: ").strip()
+
+            try:
+                if "@" not in member_email or "." not in member_email:
+                    raise InvalidMemberEmailError("Invalid email format. Please enter a valid email address.")
+            except InvalidMemberEmailError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                member = self.member_service.get_member_by_email(member_email)
+            except MemberNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"member id : {member.id} | member name : {member.name} | member email : {member.email} | member unpaid fines : {member.unpaid_fines}")
+            break
+
+
+
+    def update_member_inputs(self) -> None:
+        
+        while True:
+
+            member_id = input("Enter Member ID: ").strip()
+            member_name = input("Enter Member Name (leave empty if same): ").strip()
+            member_email = input("Enter Member Email (leave empty if same): ").strip()
+
+            try:
+                if len(member_id) == 0:
+                    raise InvalidMemberDataError("Member ID cannot be empty.")
+                
+                if member_email and ("@" not in member_email or "." not in member_email):
+                    raise InvalidMemberEmailError("Invalid email format. Please enter a valid email address.")
+            except (InvalidMemberEmailError, InvalidMemberDataError) as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                member = self.member_service.update_member(member_id, member_name, member_email)
+            except MemberNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"Updated successfully. member id : {member.id} | member name : {member.name} | member email : {member.email}")
+            break
+
+
+
+    def pay_fine_inputs(self) -> None:
+        
+        while True:
+
+            member_id = input("Enter Member ID: ").strip()
+
+            try:
+                if not member_id:
+                    raise InvalidMemberDataError("Member ID should not be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                amount = float(input("Enter pay amount: "))
+            except ValueError:
+                print("Amount should be a number.")
+                continue
+
+            try:
+                member = self.member_service.pay_fine(member_id,amount)
+            except (MemberNotFoundError, ValueError, InvalidMemberFineError) as e:
+                print(f"Error: {e}")
+                continue
+            
+            print(f"Fine paid successfully of {member.name}")
+            break
+
+
+
+    def remove_member_inputs(self) -> None:
+        
+        while True:
+
+            member_id = input("Enter Member ID: ").strip()
+
+            try:
+                if len(member_id) == 0:
+                    raise InvalidMemberDataError("Member ID cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                self.member_service.delete_member(member_id)
+            except MemberNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"Member with ID '{member_id}' removed successfully.")
+            break
