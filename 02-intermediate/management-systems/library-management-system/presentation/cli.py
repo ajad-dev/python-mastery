@@ -6,7 +6,7 @@ from domain.books.service import BookService
 from domain.members.service import MemberService
 from domain.loans.service import LoanService
 
-from core.exceptions import LibraryError, BookLimitExceededError, InvalidMemberFineError, BookNotFoundError, BookAlreadyExistsError, MemberNotFoundError, MemberAlreadyExistsError, InvalidMemberDataError, LoanNotFoundError, LoanAlreadyExistsError, BookAlreadyBorrowedError, InvalidBookDataError, InvalidMemberEmailError
+from core.exceptions import BookLimitExceededError, InvalidMemberFineError, BookNotFoundError, BookAlreadyExistsError, MemberNotFoundError, MemberAlreadyExistsError, InvalidMemberDataError, LoanNotFoundError, LoanAlreadyExistsError, BookAlreadyBorrowedError, InvalidBookDataError, InvalidMemberEmailError
 
 
 class LibraryManagementSystem:
@@ -239,7 +239,7 @@ class LibraryManagementSystem:
 
 
 
-    def get_member_by_id_inputs(self) -> None:
+    def get_member_by_id_menu(self) -> None:
         
         while True:
 
@@ -263,7 +263,7 @@ class LibraryManagementSystem:
 
 
 
-    def get_member_by_name_inputs(self) -> None:
+    def get_member_by_name_menu(self) -> None:
         
         while True:
 
@@ -288,7 +288,7 @@ class LibraryManagementSystem:
 
 
 
-    def get_member_by_email_inputs(self) -> None:
+    def get_member_by_email_menu(self) -> None:
         
         while True:
 
@@ -312,7 +312,7 @@ class LibraryManagementSystem:
 
 
 
-    def update_member_inputs(self) -> None:
+    def update_member_menu(self) -> None:
         
         while True:
 
@@ -341,7 +341,7 @@ class LibraryManagementSystem:
 
 
 
-    def pay_fine_inputs(self) -> None:
+    def pay_fine_menu(self) -> None:
         
         while True:
 
@@ -371,8 +371,8 @@ class LibraryManagementSystem:
 
 
 
-    def remove_member_inputs(self) -> None:
-        
+    def remove_member_menu(self) -> None:
+                
         while True:
 
             member_id = input("Enter Member ID: ").strip()
@@ -391,4 +391,147 @@ class LibraryManagementSystem:
                 continue
 
             print(f"Member with ID '{member_id}' removed successfully.")
+            break
+
+
+    # loan related
+
+    def borrow_book_menu(self) -> None:
+
+        while True:
+
+            loan_id = input("Enter Loan ID: ").strip()
+            member_id = input("Enter Member ID: ").strip()
+            book_id = input("Enter Book ID: ").strip()
+
+            try:
+                if not (len(loan_id) > 0 and len(member_id) > 0 and len(book_id) > 0):
+                    raise InvalidMemberDataError("Loan ID, Member ID, and Book ID cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                self.loan_service.borrow_book(loan_id, member_id, book_id)
+            except (BookNotFoundError, MemberNotFoundError, BookAlreadyBorrowedError, BookLimitExceededError, InvalidMemberFineError, LoanAlreadyExistsError) as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"Book with ID '{book_id}' borrowed successfully by member with ID '{member_id}'.")
+            break
+
+
+    
+    def return_book_menu(self) -> None:
+
+        while True:
+
+            book_id = input("Enter Book ID: ").strip()
+
+            try:
+                if len(book_id) == 0:
+                    raise InvalidMemberDataError("Book ID cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                self.loan_service.return_book(book_id)
+            except LoanNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"Book with ID '{book_id}' returned successfully.")
+            break
+    
+
+
+    def get_loan_by_loan_id_menu(self) -> None:
+
+        while True:
+
+            loan_id = input("Enter Loan ID: ").strip()
+
+            try:
+                if len(loan_id) == 0:
+                    raise InvalidMemberDataError("Loan ID cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                loan = self.loan_service.get_loan_by_loan_id(loan_id)
+            except LoanNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"loan id : {loan.loan_id} | book id : {loan.book_id} | member id : {loan.member_id} | borrowed at : {loan.borrowed_at} | due date : {loan.due_date} | returned at : {loan.returned_at}")
+            break
+    
+
+
+    def get_loans_by_member_id_menu(self) -> None:
+
+        while True:
+
+            member_id = input("Enter Member ID: ").strip()
+
+            try:
+                if len(member_id) == 0:
+                    raise InvalidMemberDataError("Member ID cannot be empty.")
+            except InvalidMemberDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                loans = self.loan_service.get_loans_by_member_id(member_id)
+            except LoanNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            for loan in loans:
+                print(f"loan id : {loan.loan_id} | book id : {loan.book_id} | member id : {loan.member_id} | borrowed at : {loan.borrowed_at} | due date : {loan.due_date} | returned at : {loan.returned_at}")
+            break
+    
+
+
+    def get_active_loans_by_book_id(self) -> None:
+
+        while True:
+
+            book_id = input("Enter Book ID: ").strip()
+
+            try:
+                if len(book_id) == 0:
+                    raise InvalidBookDataError("Book ID cannot be empty.")
+            except InvalidBookDataError as e:
+                print(f"Error: {e}")
+                continue
+
+            try:
+                loan = self.loan_service.get_active_loans_by_book_id(book_id)
+            except LoanNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            print(f"Active loan for book ID '{book_id}' is {loan.loan_id}:")
+            break
+
+
+
+    def get_all_overdue_loans_menu(self) -> None:
+
+        while True:
+
+            try:
+                overdue_loans = self.loan_service.get_all_overdue_loans()
+            except LoanNotFoundError as e:
+                print(f"Error: {e}")
+                continue
+
+            if not overdue_loans:
+                print("No overdue loans found.")
+            else:
+                for loan in overdue_loans:
+                    print(f"loan id : {loan.loan_id} | book id : {loan.book_id} | member id : {loan.member_id} | borrowed at : {loan.borrowed_at} | due date : {loan.due_date} | returned at : {loan.returned_at}")
             break
