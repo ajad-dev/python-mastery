@@ -1,5 +1,5 @@
-from model import Member
-from repository import MemberRepository 
+from .model import Member
+from .repository import MemberRepository 
 from core.exceptions import MemberAlreadyExistsError, MemberNotFoundError, InvalidMemberFineError
 
 class MemberService:

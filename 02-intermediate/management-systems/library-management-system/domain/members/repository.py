@@ -1,4 +1,4 @@
-from model import Member
+from .model import Member
 from abc import ABC, abstractmethod
 
 

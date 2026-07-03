@@ -1,5 +1,5 @@
-from model import Book
-from repository import BookRepository
+from .model import Book
+from .repository import BookRepository
 from core.exceptions import BookNotFoundError, BookAlreadyExistsError
 
 

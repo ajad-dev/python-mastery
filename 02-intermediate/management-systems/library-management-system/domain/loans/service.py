@@ -1,6 +1,6 @@
 from datetime import datetime
 from domain.loans.repository import LoanRepository
-from model import Loan
+from .model import Loan
 from domain.books.service import BookService
 from domain.members.service import MemberService
 from core.exceptions import LoanAlreadyExistsError, BookAlreadyBorrowedError, InvalidMemberFineError, BookLimitExceededError, LoanNotFoundError

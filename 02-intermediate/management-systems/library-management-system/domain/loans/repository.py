@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from model import Loan
+from .model import Loan
 from abc import ABC, abstractmethod
 
 

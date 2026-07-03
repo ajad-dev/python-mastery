@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from model import Book
+from .model import Book
 
 
 class BookRepository(ABC):

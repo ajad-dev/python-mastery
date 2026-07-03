@@ -520,7 +520,7 @@ class LibraryManagementSystem:
 
 
     def get_all_overdue_loans_menu(self) -> None:
-
+        
         while True:
 
             try:
