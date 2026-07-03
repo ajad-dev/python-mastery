@@ -532,3 +532,108 @@ class LibraryManagementSystem:
             for loan in overdue_loans:
                 print(f"loan id : {loan.loan_id} | book id : {loan.book_id} | member id : {loan.member_id} | borrowed at : {loan.borrowed_at} | due date : {loan.due_date} | returned at : {loan.returned_at}")
             break
+    
+    def main_menu(self) -> None:
+
+        while True:
+
+            print("""
+                  
+                    Library Management System
+                  ------------------------------
+
+                    01. Add Book
+                    02. Get Book by ID
+                    03. Get Book by Title
+                    04. Get Book by Author
+                    05. Get Book by Year
+                    06. Update Book
+                    07. Remove Book
+                    08. Add Member
+                    09. Get Member by ID
+                    10. Get Member by Name
+                    11. Get Member by Email
+                    12. Update Member
+                    13. Pay Fine
+                    14. Remove Member
+                    15. Borrow Book
+                    16. Return Book
+                    17. Get Loan by Loan ID
+                    18. Get Loans by Member ID
+                    19. Get Active Loans by Book ID
+                    20. Get All Overdue Loans
+                    21. Exit                    
+                  
+                  """)
+            
+
+            choice = input("Enter your choice (1-21): ").strip()
+
+            if choice == "1":
+                self.add_book_menu()
+                
+            elif choice == "2":
+                self.get_book_by_id_menu()
+
+            elif choice == "3":
+                self.get_book_by_title_menu()
+
+            elif choice == "4":
+                self.get_book_by_author_menu()
+
+            elif choice == "5":
+                self.get_book_by_year_menu()
+
+            elif choice == "6":
+                self.update_book_menu()
+
+            elif choice == "7":
+                self.remove_book_menu()
+
+            elif choice == "8":
+                self.add_member_menu()
+
+            elif choice == "9":
+                self.get_member_by_id_menu()
+            
+            elif choice == "10":
+                self.get_member_by_name_menu()
+            
+            elif choice == "11":
+                self.get_member_by_email_menu()
+            
+            elif choice == "12":
+                self.update_member_menu()
+            
+            elif choice == "13":
+                self.pay_fine_menu()
+            
+            elif choice == "14":
+                self.remove_member_menu()
+            
+            elif choice == "15":
+                self.borrow_book_menu()
+            
+            elif choice == "16":
+                self.return_book_menu()
+            
+            elif choice == "17":
+                self.get_loan_by_loan_id_menu()
+
+            elif choice == "18":
+                self.get_loans_by_member_id_menu()
+            
+            elif choice == "19":
+                self.get_active_loans_by_book_id()
+            
+            elif choice == "20":
+                self.get_all_overdue_loans_menu()
+            
+            elif choice == "21":
+                print("Exiting the Library Management System. Goodbye!")
+                break
+
+
+if __name__ == "__main__":
+    app = LibraryManagementSystem()
+    app.main_menu()
