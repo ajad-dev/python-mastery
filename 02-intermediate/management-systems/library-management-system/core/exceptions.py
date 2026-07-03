@@ -17,10 +17,6 @@ class BookAlreadyExistsError(BookError):
     pass
 
 
-class BookUnavailableError(BookError):
-    pass
-
-
 class InvalidBookDataError(BookError):
     pass
 
@@ -41,16 +37,26 @@ class MemberAlreadyExistsError(MemberError):
 class InvalidMemberDataError(MemberError):
     pass
 
+
 class InvalidMemberFineError(MemberError):
     pass
 
 
+class InvalidMemberEmailError(MemberError):
+    pass
+
 # Loan exceptions
+
 class LoanError(LibraryError):
     pass
 
-
 class LoanNotFoundError(LoanError):
+    pass
+
+class InvalidLoanDataError(LoanError):
+    pass
+
+class LoanAlreadyExistsError(LoanError):
     pass
 
 
@@ -58,9 +64,5 @@ class BookAlreadyBorrowedError(LoanError):
     pass
 
 
-class LoanLimitExceededError(LoanError):
-    pass
-
-
-class BookReturnLateError(LoanError):
+class BookLimitExceededError(LoanError):
     pass
