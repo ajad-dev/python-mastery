@@ -527,11 +527,8 @@ class LibraryManagementSystem:
                 overdue_loans = self.loan_service.get_all_overdue_loans()
             except LoanNotFoundError as e:
                 print(f"Error: {e}")
-                continue
+                break
 
-            if not overdue_loans:
-                print("No overdue loans found.")
-            else:
-                for loan in overdue_loans:
-                    print(f"loan id : {loan.loan_id} | book id : {loan.book_id} | member id : {loan.member_id} | borrowed at : {loan.borrowed_at} | due date : {loan.due_date} | returned at : {loan.returned_at}")
+            for loan in overdue_loans:
+                print(f"loan id : {loan.loan_id} | book id : {loan.book_id} | member id : {loan.member_id} | borrowed at : {loan.borrowed_at} | due date : {loan.due_date} | returned at : {loan.returned_at}")
             break
