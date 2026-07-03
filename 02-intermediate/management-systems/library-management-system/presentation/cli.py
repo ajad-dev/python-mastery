@@ -430,8 +430,8 @@ class LibraryManagementSystem:
 
             try:
                 if len(book_id) == 0:
-                    raise InvalidMemberDataError("Book ID cannot be empty.")
-            except InvalidMemberDataError as e:
+                    raise InvalidLoanDataError("Book ID cannot be empty.")
+            except InvalidLoanDataError as e:
                 print(f"Error: {e}")
                 continue
 
@@ -454,8 +454,8 @@ class LibraryManagementSystem:
 
             try:
                 if len(loan_id) == 0:
-                    raise InvalidMemberDataError("Loan ID cannot be empty.")
-            except InvalidMemberDataError as e:
+                    raise InvalidLoanDataError("Loan ID cannot be empty.")
+            except InvalidLoanDataError as e:
                 print(f"Error: {e}")
                 continue
 
@@ -478,8 +478,8 @@ class LibraryManagementSystem:
 
             try:
                 if len(member_id) == 0:
-                    raise InvalidMemberDataError("Member ID cannot be empty.")
-            except InvalidMemberDataError as e:
+                    raise InvalidLoanDataError("Member ID cannot be empty.")
+            except InvalidLoanDataError as e:
                 print(f"Error: {e}")
                 continue
 
