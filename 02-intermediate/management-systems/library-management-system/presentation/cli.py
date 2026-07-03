@@ -6,7 +6,7 @@ from domain.books.service import BookService
 from domain.members.service import MemberService
 from domain.loans.service import LoanService
 
-from core.exceptions import BookLimitExceededError, InvalidMemberFineError, BookNotFoundError, BookAlreadyExistsError, MemberNotFoundError, MemberAlreadyExistsError, InvalidMemberDataError, LoanNotFoundError, LoanAlreadyExistsError, BookAlreadyBorrowedError, InvalidBookDataError, InvalidMemberEmailError
+from core.exceptions import BookLimitExceededError, InvalidMemberFineError, BookNotFoundError, BookAlreadyExistsError, MemberNotFoundError, MemberAlreadyExistsError, InvalidMemberDataError, LoanNotFoundError, LoanAlreadyExistsError, BookAlreadyBorrowedError, InvalidBookDataError, InvalidMemberEmailError, InvalidLoanDataError
 
 
 class LibraryManagementSystem:
@@ -406,8 +406,8 @@ class LibraryManagementSystem:
 
             try:
                 if not (len(loan_id) > 0 and len(member_id) > 0 and len(book_id) > 0):
-                    raise InvalidMemberDataError("Loan ID, Member ID, and Book ID cannot be empty.")
-            except InvalidMemberDataError as e:
+                    raise InvalidLoanDataError("Loan ID, Member ID, and Book ID cannot be empty.")
+            except InvalidLoanDataError as e:
                 print(f"Error: {e}")
                 continue
 
