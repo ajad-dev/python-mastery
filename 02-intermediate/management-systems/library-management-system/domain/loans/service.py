@@ -39,7 +39,7 @@ class LoanService:
             if loan.due_date < datetime.now():
                 raise InvalidMemberFineError(f"Member with ID {member_id} has overdue books and cannot borrow new ones.")
         
-        loan = Loan(loan_id, member_id, book_id)
+        loan = Loan(loan_id,book_id,member_id)
         create = self.loan_repository.create(loan)
 
         if not create:
