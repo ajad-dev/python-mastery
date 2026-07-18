@@ -1,21 +1,35 @@
-from domain.books.repository import InMemoryBookRepository
-from domain.members.repository import InMemoryMemberRepository
-from domain.loans.repository import InMemoryLoanRepository
+from domain.books.repository import JsonBookRepository
+from domain.members.repository import JsonMemberRepository
+from domain.loans.repository import JsonLoanRepository
 
 from domain.books.service import BookService
 from domain.members.service import MemberService
 from domain.loans.service import LoanService
 
-from core.exceptions import BookLimitExceededError, InvalidMemberFineError, BookNotFoundError, BookAlreadyExistsError, MemberNotFoundError, MemberAlreadyExistsError, InvalidMemberDataError, LoanNotFoundError, LoanAlreadyExistsError, BookAlreadyBorrowedError, InvalidBookDataError, InvalidMemberEmailError, InvalidLoanDataError
+from core.exceptions import (
+    BookLimitExceededError, 
+    InvalidMemberFineError, 
+    BookNotFoundError, 
+    BookAlreadyExistsError, 
+    MemberNotFoundError, 
+    MemberAlreadyExistsError, 
+    InvalidMemberDataError, 
+    LoanNotFoundError, 
+    LoanAlreadyExistsError, 
+    BookAlreadyBorrowedError, 
+    InvalidBookDataError, 
+    InvalidMemberEmailError, 
+    InvalidLoanDataError
+)
 
 
 class LibraryManagementSystem:
 
     def __init__(self):
 
-        self.book_repository = InMemoryBookRepository()
-        self.member_repository = InMemoryMemberRepository()
-        self.loan_repository = InMemoryLoanRepository()
+        self.book_repository = JsonBookRepository()
+        self.member_repository = JsonMemberRepository()
+        self.loan_repository = JsonLoanRepository()
 
         self.book_service = BookService(self.book_repository)
         self.member_service = MemberService(self.member_repository)
@@ -632,6 +646,9 @@ class LibraryManagementSystem:
             elif choice == "21":
                 print("Exiting the Library Management System. Goodbye!")
                 break
+
+            else:
+                print("Invalid Choice.")
 
 
 if __name__ == "__main__":
