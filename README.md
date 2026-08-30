@@ -1,19 +1,31 @@
-# pure-python-projects
-
-My Python project-based learning repo.
-
-## Structure
-
-| Folder | What's inside |
-|---|---|
-| `01-easy` | Functions, strings, data structures, simple games |
-| `02-intermediate` | File handling, OOP, comprehensions, decorators, context managers |
-| `03-advanced` | Generators, async, design patterns, large apps |
+# python-mastery
 
 
-## Progress
+My Python project-based learning repo covering Python fundamentals, advanced language features, the standard library, and the third-party ecosystem
 
-## 01-easy
+
+# Repository Structure
+
+
+This repository is organized progressively from primitive syntax to complex system design. Each directory isolates a specific phase of Python software engineering.
+
+```text
+python-mastery/
+├── 01-core-syntax/         # Language fundamentals, primitive types, and logic flow
+├── 02-applied-patterns/    # Advanced language features
+├── 03-production-tooling/  # Engineering standards
+├── 04-system-mechanics/    # Parallelism, async IO, iterators, and architectural patterns
+├── 05-large-applications/  # Multi-module software systems
+├── 06-mastery-challenges/  # From-scratch implementations of core computing tools
+└── 07-third-party/         # Ecosystem essentials
+```
+
+
+# Progress
+
+
+## 01 - core-syntax
+
 
 ### functions-and-logic
 - [x] bmi-calculator
@@ -29,17 +41,16 @@ My Python project-based learning repo.
 
 ### games
 - [x] guess-the-number
-- [ ] hangman
+- [x] hangman
 - [x] quiz-game
-- [ ] snake-terminal
-- [ ] tic-tac-toe
+- [x] tic-tac-toe
 
 ### lists-tuples-sets-dicts
-- [ ] attendance-tracker
+- [x] attendance-tracker
 - [x] contact-book
-- [ ] expense-tracker
+- [x] expense-tracker
 - [x] quiz-data-manager
-- [ ] voting-system
+- [x] voting-system
 
 ### string-projects
 - [x] anagram-checker
@@ -54,30 +65,26 @@ My Python project-based learning repo.
 
 ---
 
-## 02-intermediate
+
+## 02 - applied-patterns
+
 
 ### comprehensions
 
 - [ ] data-cleaner
 - [ ] duplicate-remover-pipeline
-- [ ] grade-report-generator
 - [ ] inventory-filter-tool
 - [ ] matrix-transformer
-- [ ] multiplication-table-builder
-- [ ] sentence-tokenizer
-- [ ] unique-visitor-tracker
 - [ ] word-frequency-counter
 
 ### context-managers
 
-- [ ] database-connection-simulator
 - [ ] file-manager
 - [ ] suppress-errors-tool
 - [ ] temporary-file-cleaner
-- [ ] timer-context-manager
 - [ ] transaction-rollback-simulator
 
-### decorators
+### decorators-scripts
 
 - [ ] cache-decorator
 - [ ] deprecation-warning-decorator
@@ -92,21 +99,16 @@ My Python project-based learning repo.
 
 - [ ] custom-exception-library
 - [ ] error-logger
-- [ ] input-validation-pipeline
 - [ ] retry-with-backoff
-- [ ] safe-file-loader
 
 ### file-handling
 
 - [ ] backup-utility
 - [ ] configuration-manager
 - [ ] csv-toolkit
-- [ ] csv-report-generator
-- [ ] expense-logger
 - [ ] file-search-tool
-- [ ] journal-app
+- [ ] file-organizer
 - [ ] log-analyzer
-- [ ] notes-app
 
 ### oop-components
 
@@ -134,57 +136,76 @@ My Python project-based learning repo.
 
 - [ ] directory-analyzer
 - [ ] duplicate-file-finder
-- [ ] file-organizer
 - [ ] password-manager
 - [ ] text-search-tool
 
 ---
 
-## 03-advanced
+## 03 - production-tooling
 
-### async-python
+
+### code-quality
+
+- [ ] ruff-config
+- [ ] mypy-type-checker
+- [ ] pre-commit-pipeline
+
+### package-management
+
+- [ ] virtual-environment
+- [ ] dependency-manager
+- [ ] pyproject-project
+- [ ] package-builder
+
+### testing
+
+- [ ] pytest-test-suite
+- [ ] pytest-fixtures
+- [ ] pytest-mocking
+
+## 04 - system-mechanics
+
+### concurrency
+
+- [ ] threading-task-runner
+- [ ] multiprocessing-worker-pool
+- [ ] producer-consumer
+- [ ] thread-safe-cache
+
+### async
 
 - [ ] async-chat-server
-- [ ] async-file-processor
 - [ ] async-pipeline
-- [ ] concurrent-task-runner
-- [ ] rate-limited-job-simulator
+- [ ] async-task-runner
 
 ### design-practice
 
 - [ ] caching-system
 - [ ] cli-framework
-- [ ] command-parser
-- [ ] configuration-loader
 - [ ] event-system
 - [ ] logger
 - [ ] plugin-system
 - [ ] task-scheduler
-- [ ] type-safe-config-system
 
 ### generators-and-iterators
 
 - [ ] custom-iterable-class
 - [ ] custom-range-generator
 - [ ] data-pipeline
-- [ ] file-line-reader
-- [ ] infinite-fibonacci-generator
 - [ ] lazy-csv-row-reader
-- [ ] lazy-even-number-stream
 - [ ] paginator
-- [ ] round-robin-scheduler
 - [ ] sliding-window-generator
 - [ ] tree-traversal-generator
 
-### large-applications
+## 05 - large-applications
 
 - [ ] banking-system
-- [ ] e-commerce-backend
+- [ ] e-commerce-system
 - [ ] mini-git-clone
 - [ ] os-simulator
 - [ ] package-manager
 
-### mastery-challenges
+## 06 - mastery-challenges
 
 - [ ] csv-parser
 - [ ] database-engine-mini
@@ -196,3 +217,36 @@ My Python project-based learning repo.
 - [ ] template-engine
 - [ ] version-control-system
 - [ ] web-server
+
+## 07 - third-party
+
+
+### http-and-web
+
+- [ ] requests-api-client
+- [ ] httpx-api-client
+- [ ] aiohttp-api-client
+- [ ] websockets-client
+- [ ] beautifulsoup-web-extractor
+
+### cli-and-terminal
+
+- [ ] typer-cli
+- [ ] click-cli
+- [ ] rich-terminal-app
+
+### configuration-and-integration
+
+- [ ] dotenv-config-loader
+- [ ] async-email-sender
+
+### security
+
+- [ ] cryptography-toolkit
+
+### ecosystem-practice
+
+- [ ] sdk-integration
+- [ ] api-client-wrapper
+- [ ] dependency-upgrade
+- [ ] unfamiliar-package-integration
